@@ -1,0 +1,226 @@
+/* 🌐 Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+/* 🌈 Base Background */
+body {
+  background: linear-gradient(135deg, #74ebd5, #9face6);
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: background 0.6s ease-in-out;
+  overflow: hidden;
+  position: relative;
+}
+
+/* ✨ Glass Card */
+.glass {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(12px);
+  border-radius: 20px;
+  padding: 30px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+  text-align: center;
+  width: 350px;
+  color: #fff;
+  z-index: 2;
+}
+
+h1 {
+  margin-bottom: 20px;
+  font-size: 26px;
+  font-weight: 600;
+}
+
+/* Search Box */
+.search-box {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.search-box input {
+  flex: 1;
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  outline: none;
+  font-size: 16px;
+}
+
+.search-box button {
+  padding: 12px 18px;
+  border: none;
+  border-radius: 10px;
+  background: #4CAF50;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.search-box button:hover {
+  background: #43a047;
+}
+
+/* Weather Card */
+.weather-card {
+  margin-top: 15px;
+  padding: 15px;
+  border-radius: 15px;
+  background: rgba(255, 255, 255, 0.2);
+  min-height: 150px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  transition: 0.4s ease-in-out;
+}
+
+.weather-card h2 {
+  margin-bottom: 10px;
+  font-size: 22px;
+}
+
+.weather-card p {
+  font-size: 18px;
+  margin: 6px 0;
+}
+
+.weather-card img {
+  width: 90px;
+  margin: 10px auto;
+  animation: float 3s infinite ease-in-out;
+}
+
+/* Placeholder */
+.placeholder {
+  opacity: 0.8;
+  font-size: 16px;
+}
+
+/* Animations */
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0px); }
+}
+
+@media (max-width: 400px) {
+  .glass { width: 90%; padding: 20px; }
+  h1 { font-size: 22px; }
+}
+
+/* Loader Spinner */
+.loader {
+  border: 5px solid rgba(255, 255, 255, 0.3);
+  border-top: 5px solid #fff;
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  margin: 30px auto;
+  animation: spin 1s linear infinite;
+}
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.fade-in { animation: fadeIn 0.8s ease-in; }
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.error { color: #ff4444; font-weight: bold; font-size: 18px; }
+
+/* ☀ Clear */
+body.clear { background: linear-gradient(to top, #fddb92, #d1fdff); }
+body.clear::before {
+  content: "";
+  position: absolute;
+  top: -80px; right: -80px;
+  width: 200px; height: 200px;
+  background: radial-gradient(circle, #ffeb3b, #fbc02d);
+  border-radius: 50%;
+  box-shadow: 0 0 50px 20px rgba(255, 235, 59, 0.6);
+  animation: pulse 4s infinite ease-in-out;
+}
+@keyframes pulse {
+  0%,100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.1); opacity: 0.8; }
+}
+
+/* ☁ Clouds */
+body.clouds { background: linear-gradient(to top, #bdc3c7, #2c3e50); }
+body.clouds::before {
+  content: "☁ ☁ ☁";
+  position: absolute;
+  top: 20%; left: -50%;
+  font-size: 100px;
+  opacity: 0.6;
+  animation: moveClouds 60s linear infinite;
+}
+@keyframes moveClouds {
+  from { transform: translateX(0); }
+  to { transform: translateX(200%); }
+}
+
+/* ❄ Snow (simple flakes) */
+body.snow { background: linear-gradient(to bottom, #e0eafc, #cfdef3); }
+body.snow::before {
+  content: "❄ ❄ ❄ ❄";
+  position: absolute;
+  font-size: 30px;
+  width: 100%;
+  text-align: center;
+  animation: snowAnim 10s linear infinite;
+}
+@keyframes snowAnim {
+  from { transform: translateY(-100%); }
+  to { transform: translateY(100vh); }
+}
+
+/* ⚡ Thunderstorm */
+body.thunderstorm { background: linear-gradient(to right, #141e30, #243b55); }
+body.thunderstorm::before {
+  content: "";
+  position: absolute;
+  width: 100%; height: 100%;
+  background: rgba(255,255,255,0.2);
+  opacity: 0;
+  animation: flash 5s infinite;
+}
+@keyframes flash {
+  0%, 95%, 100% { opacity: 0; }
+  96% { opacity: 1; }
+  98% { opacity: 0.4; }
+}
+
+/* 🌧 Realistic Rain Overlay */
+.rain-container {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+}
+.drop {
+  position: absolute;
+  bottom: 100%;
+  width: 2px;
+  height: 20px;
+  background: rgba(255, 255, 255, 0.6);
+  animation: fall linear forwards;
+}
+@keyframes fall {
+  to { transform: translateY(110vh); }
+}
+
+/* Default */
+body.default { background: linear-gradient(135deg, #74ebd5, #9face6); }
